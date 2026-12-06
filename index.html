@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coffee Wake — Кофейня в Талдоме | мкр. Юбилейный, 19</title>
+    <meta
+      name="description"
+      content="Кофейня Coffee Wake в Талдоме (микрорайон Юбилейный, 19). Авторский кофе, раф, матча, какао, свежие десерты и летняя веранда. Ежедневно с 08:00 до 22:00. Рейтинг 5.0 на Яндекс Картах."
+    />
+    <meta
+      name="keywords"
+      content="Coffee Wake, кофейня Талдом, кофе Талдом, микрорайон Юбилейный 19, капучино Талдом, раф, матча, десерты Талдом, летняя веранда, кофе с собой Талдом"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#FAF6F1" />
+
+    <!-- GEO-метатеги для локального поиска (Талдом, Московская область) -->
+    <meta name="geo.region" content="RU-MOS" />
+    <meta name="geo.placename" content="Талдом, микрорайон Юбилейный, 19" />
+    <meta name="geo.position" content="56.738759;37.529924" />
+    <meta name="ICBM" content="56.738759, 37.529924" />
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:type" content="restaurant.cafe" />
+    <meta property="og:site_name" content="Coffee Wake" />
+    <meta property="og:title" content="Coffee Wake — Уютная кофейня в Талдоме | мкр. Юбилейный, 19" />
+    <meta
+      property="og:description"
+      content="Насыщенный кофе, свежие десерты, летняя веранда и тёплая атмосфера каждый день с 08:00 до 22:00 по адресу мкр. Юбилейный, 19."
+    />
+    <meta property="og:image" content="./images/interior-counter.jpg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Coffee Wake — Кофейня в Талдоме" />
+    <meta
+      name="twitter:description"
+      content="Вкусный кофе, десерты и летняя веранда на мкр. Юбилейный, 19. Рейтинг 5.0 на Яндекс Картах."
+    />
+    <meta name="twitter:image" content="./images/interior-counter.jpg" />
+
+    <!-- Фавиконки и манифест -->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./favicon.svg" />
+    <link rel="manifest" href="./site.webmanifest" />
+
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Структурированные данные Schema.org (SEO + GEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CafeOrCoffeeShop",
+        "name": "Coffee Wake",
+        "image": "./images/interior-counter.jpg",
+        "telephone": "+7-985-891-48-85",
+        "priceRange": "₽",
+        "servesCuisine": ["Кофе", "Чай", "Десерты", "Завтраки"],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "микрорайон Юбилейный, 19",
+          "addressLocality": "Талдом",
+          "addressRegion": "Московская область",
+          "addressCountry": "RU"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 56.738759,
+          "longitude": 37.529924
+        },
+        "hasMap": "https://yandex.ru/maps/org/coffee_wake/109193665597/",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "08:00",
+            "closes": "22:00"
+          }
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5.0",
+          "ratingCount": "70",
+          "reviewCount": "58",
+          "bestRating": "5",
+          "worstRating": "1"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

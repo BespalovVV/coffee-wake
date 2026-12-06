@@ -1,0 +1,18 @@
+{
+  "name": "Coffee Wake — Кофейня в Талдоме",
+  "short_name": "Coffee Wake",
+  "description": "Уютная кофейня в Талдоме, мкр. Юбилейный, 19. Авторский кофе, десерты и летняя веранда.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF6F1",
+  "theme_color": "#587264",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

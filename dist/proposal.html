@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Коммерческое предложение для кофейни Coffee Wake — Создание сайта</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-cream: #faf6f1;
+        --bg-warm: #f3ece3;
+        --bg-card: #fffdfb;
+        --bg-sage: #e6ede8;
+        --bg-blush: #f2e5dc;
+        --sage-dark: #587264;
+        --caramel: #c29173;
+        --text-main: #2f2925;
+        --text-sec: #635850;
+        --border: #e6dad0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: var(--text-main);
+        background: var(--bg-cream);
+        line-height: 1.55;
+        font-size: 15px;
+      }
+
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(250, 246, 241, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 20px;
+      }
+
+      .toolbar-inner {
+        max-width: 920px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .toolbar-note {
+        font-size: 13px;
+        color: var(--text-sec);
+      }
+
+      .toolbar-actions {
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        background: var(--bg-card);
+        color: var(--text-main);
+      }
+
+      .btn--primary {
+        background: var(--sage-dark);
+        border-color: var(--sage-dark);
+        color: #fffdfb;
+      }
+
+      .page {
+        max-width: 920px;
+        margin: 28px auto 48px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 18px 48px rgba(47, 41, 37, 0.06);
+      }
+
+      .hero-banner {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 24px;
+        padding: 36px;
+        background: linear-gradient(135deg, var(--bg-cream) 0%, var(--bg-warm) 100%);
+        border-bottom: 1px solid var(--border);
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--bg-sage);
+        color: var(--sage-dark);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 38px;
+        line-height: 1.08;
+        font-weight: 700;
+      }
+
+      h1 span {
+        color: var(--sage-dark);
+        font-style: italic;
+      }
+
+      .lead {
+        margin: 0 0 18px;
+        color: var(--text-sec);
+        font-size: 15px;
+      }
+
+      .meta-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .pill {
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .hero-photo {
+        border-radius: 18px;
+        overflow: hidden;
+        border: 4px solid var(--bg-card);
+        box-shadow: 0 10px 26px rgba(47, 41, 37, 0.08);
+        aspect-ratio: 4 / 3;
+      }
+
+      .hero-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .content {
+        padding: 32px 36px 36px;
+      }
+
+      .section {
+        margin-bottom: 30px;
+      }
+
+      .section:last-child {
+        margin-bottom: 0;
+      }
+
+      .section-title {
+        margin: 0 0 14px;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 27px;
+        font-weight: 700;
+        color: var(--text-main);
+      }
+
+      .problem-box {
+        padding: 18px 20px;
+        border-radius: 16px;
+        background: var(--bg-blush);
+        border: 1px solid #e6cec0;
+        font-size: 14px;
+        color: var(--text-main);
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+
+      .card {
+        padding: 16px 18px;
+        border-radius: 16px;
+        background: var(--bg-cream);
+        border: 1px solid var(--border);
+        break-inside: avoid;
+      }
+
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--sage-dark);
+      }
+
+      .card p {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--text-sec);
+      }
+
+      .tariff {
+        padding: 20px;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+        break-inside: avoid;
+      }
+
+      .tariff--featured {
+        background: var(--bg-sage);
+        border-color: var(--sage-dark);
+      }
+
+      .tariff-name {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 0 4px;
+      }
+
+      .tariff-price {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--text-main);
+        margin: 0 0 10px;
+      }
+
+      .tariff ul {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 13px;
+        color: var(--text-sec);
+      }
+
+      .tariff li {
+        margin-bottom: 5px;
+      }
+
+      .footer-cta {
+        padding: 22px 24px;
+        border-radius: 18px;
+        background: var(--bg-warm);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        break-inside: avoid;
+      }
+
+      .footer-cta h3 {
+        margin: 0 0 4px;
+        font-size: 17px;
+      }
+
+      .footer-cta p {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--text-sec);
+      }
+
+      .editable-hint {
+        font-size: 12px;
+        color: var(--text-sec);
+        margin-top: 10px;
+      }
+
+      @media (max-width: 760px) {
+        .hero-banner {
+          grid-template-columns: 1fr;
+          padding: 24px;
+        }
+        .content {
+          padding: 24px;
+        }
+        .grid-2,
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media print {
+        @page {
+          size: A4;
+          margin: 12mm;
+        }
+        body {
+          background: #ffffff;
+          font-size: 13px;
+        }
+        .toolbar {
+          display: none !important;
+        }
+        .page {
+          margin: 0;
+          border: none;
+          border-radius: 0;
+          box-shadow: none;
+          max-width: 100%;
+        }
+        .hero-banner {
+          padding: 22px 24px;
+        }
+        .content {
+          padding: 20px 24px;
+        }
+        .section {
+          margin-bottom: 18px;
+        }
+        .editable-hint {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <div class="toolbar-inner">
+        <span class="toolbar-note">
+          Коммерческое предложение для <strong>Coffee Wake</strong> · Можно редактировать текст прямо на странице перед сохранением
+        </span>
+        <div class="toolbar-actions">
+          <a href="./index.html" class="btn">Открыть демо-сайт</a>
+          <button type="button" class="btn btn--primary" onclick="window.print()">
+            Сохранить в PDF / Печать
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <main class="page" contenteditable="false">
+      <header class="hero-banner">
+        <div>
+          <span class="eyebrow">Коммерческое предложение</span>
+          <h1>Готовый сайт для кофейни <span>Coffee Wake</span></h1>
+          <p class="lead">
+            Индивидуальный прототип сайта уже разработан специально под вашу кофейню на
+            <strong>мкр. Юбилейный, 19</strong> в пастельной, тёплой для глаз эстетике и полностью адаптирован под смартфоны.
+          </p>
+          <div class="meta-pills">
+            <span class="pill">Рейтинг на Яндекс Картах: 5.0</span>
+            <span class="pill">70 оценок · 58 отзывов</span>
+            <span class="pill">Запуск за 1–2 дня</span>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="./images/interior-counter.jpg" alt="Интерьер кофейни Coffee Wake" />
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="section">
+          <h2 class="section-title">Почему сайт нужен Coffee Wake уже сейчас</h2>
+          <div class="problem-box">
+            <strong>Ситуация сейчас:</strong> у вашей кофейни отличная репутация в Талдоме (оценка <strong>5.0</strong> на Яндекс Картах), но в карточке организации <strong>нет ссылки на сайт</strong>. Новые гости не видят заранее меню с ценами, фото зала и летней веранды, а в поиске Яндекса и Google вы уступаете конкурентам, у которых есть своя страница.
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Что уже реализовано в готовом сайте</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Актуальное меню с ценами</h3>
+              <p>Разделы «Классика и горячее», «Холодные напитки», «Чайная карта», «Десерты» и «Добавки» с объёмами 250 / 350 / 450 мл.</p>
+            </div>
+            <div class="card">
+              <h3>Отзывы с Яндекс Карт</h3>
+              <p>Подтянуты реальные отзывы гостей и встроен официальный живой виджет Яндекс Карт с кнопкой «Оставить отзыв».</p>
+            </div>
+            <div class="card">
+              <h3>Галерея зала и веранды</h3>
+              <p>Реальные фотографии интерьера, барной стойки, напитков и летней веранды с удобным увеличением на весь экран.</p>
+            </div>
+            <div class="card">
+              <h3>Яндекс Карта и мобильная версия</h3>
+              <p>Интерактивная карта проезда, кнопка построения маршрута в навигаторе и идеальное отображение на любом смартфоне.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Варианты запуска</h2>
+          <div class="grid-3">
+            <div class="tariff">
+              <div>
+                <h3 class="tariff-name">Быстрый старт</h3>
+                <p class="tariff-price">9 900 ₽</p>
+                <ul>
+                  <li>Передача готового сайта под ключ</li>
+                  <li>Правка цен, фото и текстов под вас</li>
+                  <li>Размещение на вашем хостинге и домене</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="tariff tariff--featured">
+              <div>
+                <h3 class="tariff-name">Под ключ + Яндекс</h3>
+                <p class="tariff-price">14 900 ₽</p>
+                <ul>
+                  <li>Всё из тарифа «Быстрый старт»</li>
+                  <li>Регистрация домена и настройка хостинга</li>
+                  <li>Добавление ссылки в Яндекс Карты</li>
+                  <li>Базовая SEO-оптимизация под Талдом</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="tariff">
+              <div>
+                <h3 class="tariff-name">Максимум + меню</h3>
+                <p class="tariff-price">19 900 ₽</p>
+                <ul>
+                  <li>Всё из тарифа «Под ключ + Яндекс»</li>
+                  <li>QR-меню для столиков в подарок</li>
+                  <li>Форма предзаказа / бронирования</li>
+                  <li>1 месяц бесплатных обновлений</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <p class="editable-hint">
+            * Совет перед отправкой: нажмите на цену или контакты ниже, если хотите поменять их перед сохранением в PDF (или включите редактирование в коде).
+          </p>
+        </section>
+
+        <section class="section">
+          <div class="footer-cta">
+            <div>
+              <h3>Готовы посмотреть живую версию сайта?</h3>
+              <p>Откройте демо по ссылке и проверьте, как оно работает на компьютере и телефоне.</p>
+            </div>
+            <div style="text-align: right; font-size: 13.5px;">
+              <strong>Контакт для связи:</strong><br />
+              <span contenteditable="true">[Ваше имя] · [Ваш телефон / Telegram]</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
